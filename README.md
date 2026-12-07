@@ -1,46 +1,59 @@
-# Four-Way Disjoint Tournament (Order 177)
+# The 177-vertex four-way tournament
 
 0xAttrition, 2026
 
-A 177-vertex tournament whose Banks, Slater, Copeland, and Bipartisan sets are all nonempty and mutually pairwise disjoint, formalized in Lean 4 without Mathlib.
+A 177-vertex tournament with disjoint Banks, Slater, Copeland and bipartisan sets.
 
-## Background
+![The 177-vertex tournament](t177.png)
 
-A tournament is a round robin with no draws. Four classic ways to pick its winners are:
+Each box is a block of vertices, with its size. Arcs not drawn go from left to right. Black blocks are in the Banks set. Each gray block has 9 vertices in the bipartisan set and its other 27 in the Banks set.
+
+A tournament is a round robin with no draws. There are several standard ways to pick its winners:
 
 - Copeland: the players with the most wins.
 - Slater: the players who come first in a ranking that contradicts as few results as possible.
 - Banks: the players at the top of a transitive subtournament that cannot be extended.
-- Bipartisan: the players played with positive probability in the unique mixed Nash equilibrium of the symmetric zero-sum tournament game.
+- Bipartisan: the players used by the optimal mixed strategy when two people each pick a player and the better one wins.
 
-Laffond and Laslier (1991) showed that Banks, Slater, and Copeland can be pairwise disjoint (recently reduced to 18 vertices in `0xAttrition/triple-disjoint-tournament`). Brandt and Grundbacher (2026) resolved a 30-year open problem by constructing a 36-vertex tournament separating Banks and Bipartisan, where Copeland equals Bipartisan.
+Laffond and Laslier (1991) showed that the first three can be pairwise disjoint, and [18 vertices](https://github.com/0xAttrition/triple-disjoint-tournament) are enough. Brandt and Grundbacher (2026) settled an open problem with a 36-vertex tournament whose Banks and bipartisan sets are disjoint. Its Copeland set equals its bipartisan set. This repository gives, to our knowledge, the first explicit tournament where all four sets are pairwise disjoint, and proves it in Lean 4.
 
-This repository gives, to our knowledge, the first explicit tournament where all four sets (Banks, Slater, Copeland, and Bipartisan) are nonempty and mutually pairwise disjoint, proving an upper bound of order at most 177 in Lean 4.
+Plugging the known examples into each other does not give this directly. Banks and bipartisan winners carry over from the blocks, but Copeland and Slater winners depend on the block sizes, so the base tournament and the sizes had to be found together.
 
-## Construction
+We don't know whether 177 is minimal. Banks and Copeland alone need 13 vertices (Hudry 1999), so the minimum is between 13 and 177.
 
-The tournament is a modular composition on an 11-vertex quotient `Q11` with block sizes `[1, 1, 36, 36, 36, 23, 21, 1, 3, 18, 1]` (total 177 vertices):
+## The tournament
 
-- Blocks 2, 3, and 4 are three copies of the 36-vertex Brandt-Grundbacher tournament (`BG36`). Because blocks 2, 3, and 4 form a 3-cycle in `Q11` that beats all other blocks with positive margin in the Nash equilibrium, the Bipartisan set is the union of the three 9-vertex bipartisan supports of `BG36` (27 vertices total).
-- The remaining blocks are near-regular tournaments (or singletons) sized to pull the unique Copeland winner to vertex 1 and the unique Slater winner to vertex 0 without disturbing the Bipartisan equilibrium or letting 0, 1, or any Bipartisan vertex enter the Banks set.
+An 11-vertex tournament with each vertex replaced by a block. Row i, column j is 1 if block i beats block j.
 
-The exact quotient matrix, block weights, and full 177-vertex specification are stored in `t177_data.json`.
+```text
+ i  row          size
+ 0  00001110010     1
+ 1  10100110110     1
+ 2  10010110001    36
+ 3  11001011111    36
+ 4  01100101110    36
+ 5  00010010100    23
+ 6  00001000111    21
+ 7  11100110100     1
+ 8  10100000001     3
+ 9  00100101100    18
+10  11001101010     1
+```
 
-Summary of the four solution sets on `T177`:
+Blocks 2, 3 and 4 are copies of the Brandt-Grundbacher tournament. The other blocks are regular, or nearly regular for size 18. `t177_data.json` has the full 177 by 177 matrix.
 
-- Copeland set: `{1}`, with 102 wins (every other vertex has at most 101 wins).
-- Slater set: `{0}`, with weighted quotient cost 3416 (every other top vertex costs at least 3419 on the quotient, and internal block costs cancel out).
-- Bipartisan set: 27 vertices (the 9-vertex bipartisan support inside each of blocks 2, 3, and 4), certified by an exact integer Nash equilibrium vector.
-- Banks set: nonempty (for example, vertex 11 is in the Banks set) and disjoint from `{0}`, `{1}`, and all 27 Bipartisan vertices.
+- Copeland set: {1}, with 102 wins. Nobody else has more than 101.
+- Slater set: {0}. The best ranking contradicts 3416 results between blocks, and any ranking with another block on top contradicts at least 3419.
+- Bipartisan set: 27 vertices, 9 in each of blocks 2, 3 and 4.
+- Banks set: 109 vertices. Blocks 5, 7, 8 and 10, and the other 27 vertices of each of blocks 2, 3 and 4.
+
+Lean proves the Copeland, Slater and bipartisan sets in full. For Banks it proves what the theorem needs: the set is not empty, and it contains none of those 29 vertices. The full Banks set was computed in Python.
 
 ## Proof
 
-The definitions and main theorem (`FourWayDisjoint.exists_four_way_disjoint_tournament_order_177`) are in `Challenge.lean`.
+Copeland is a direct count. For the bipartisan set, Lean checks an integer weight vector and proves that any optimal strategy has the same support. For Banks, a chain topped by 0 or 1 projects to the 11-vertex tournament, where some vertex always beats the whole chain. A chain topped by a bipartisan vertex reduces to the 36-vertex tournament, which the kernel searches. For Slater, moving each block together never adds contradictions. That leaves a weighted ranking of 11 blocks, which a dynamic programming table settles.
 
-- `FourWayDisjoint/Bipartisan.lean`: Proves skew-symmetric complementary slackness and certifies the exact 27-vertex Bipartisan set with integer arithmetic.
-- `FourWayDisjoint/CopelandBanks.lean`: Proves `CO(T177) = {1}` by exact block out-degree sums; proves `0, 1 ∉ BA(T177)` by modular projection to `Q11`; proves `BP(T177) ∩ BA(T177) = ∅` via modular projection to `BG36` and a kernel-checked pruned DFS certificate on `BG36`; proves `BA(T177) ≠ ∅`.
-- `FourWayDisjoint/SlaterDP.lean`: Kernel-checked 2,048-entry Held-Karp dynamic programming table on `Q11` proving minimum weighted upsets 3416 overall and at least 3419 for any ordering not starting at 0.
-- `FourWayDisjoint/Slater.lean`: Proves modular Slater collapse (making every block contiguous never increases upsets) and cancels internal block optima via `Classical.choice`, concluding `SL(T177) = {0}`.
+The definitions and the theorem are in `Challenge.lean`.
 
 ## Build
 
@@ -50,24 +63,26 @@ Needs Lean 4.36.0. Mathlib is not used.
 lake build
 ```
 
-The proof uses only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `native_decide`.
+The proof uses only Lean's three standard axioms.
+
+The search and the Lean proof were done with AI (Gemini 4 Neon), and audited with a second model (Claude Opus 5.5).
 
 ## References
 
-- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare 66(2) (2026), 349-355, arXiv:2308.01881v3.
-- G. Laffond, J.-F. Laslier, M. Le Breton. The bipartisan set of a tournament game. Games and Economic Behavior 5 (1993), 182-201.
-- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8(4) (1991), 355-363.
-- H. Moulin. Choosing from a tournament. Social Choice and Welfare 3 (1986), 271-291.
-- O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137-143.
-- P. Ostergard, V. Vaskelainen. A tournament of order 14 with disjoint Banks and Slater sets. Discrete Applied Mathematics 158 (2010), 588-591.
+- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8 (1991), 355–363.
+- G. Laffond, J.-F. Laslier, M. Le Breton. The bipartisan set of a tournament game. Games and Economic Behavior 5 (1993), 182–201.
+- G. Laffond, J. Lainé, J.-F. Laslier. Composition-consistent tournament solutions and social choice functions. Social Choice and Welfare 13 (1996), 75–93.
+- O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137–143.
+- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare 66 (2026), 349–355.
 
 ## Citation
 
 ```bibtex
-@misc{attrition2026fourway,
-  author = {{0xAttrition}},
-  title  = {An order-177 tournament with mutually pairwise-disjoint Banks, Slater, Copeland, and Bipartisan sets},
-  year   = {2026},
+@misc{0xAttrition2026fourway,
+  author = {0xAttrition},
+  title  = {A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets},
+  month  = dec,
+  year   = 2026,
   url    = {https://github.com/0xAttrition/four-way-disjoint-tournament}
 }
 ```

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software or tournament construction, please cite it as below."
+authors:
+  - alias: "0xAttrition"
+title: "A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets"
+version: 1.0.0
+date-released: 2026-12-07
+url: "https://github.com/0xAttrition/four-way-disjoint-tournament"

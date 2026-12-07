@@ -414,7 +414,7 @@ private theorem collapse_list (ls : List (Fin 11)) :
       have hkrest : k ∉ rest := fun h => hk (List.mem_cons_of_mem i h)
       exact hfront k hkrest (collapseSLO_preserves_front ord i p hp k hki hfk)
 
-/-! ## Part 5: Decomposition of Fully Contiguous `SLO 177` into Quotient + Internal 3-Cycles -/
+/-! ## Part 5: Decomposition of Fully Contiguous `SLO 177` into Quotient + Intra-Block Upsets -/
 
 def quotientSLO (ord : SLO 177) : SLO 11 where
   lt i j := ord.lt (repOf i) (repOf j)
