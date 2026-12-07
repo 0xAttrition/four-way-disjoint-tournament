@@ -13,9 +13,9 @@ A tournament is a round robin with no draws. Four classic ways to pick its winne
 - Banks: the players at the top of a transitive subtournament that cannot be extended.
 - Bipartisan: the players played with positive probability in the unique mixed Nash equilibrium of the symmetric zero-sum tournament game.
 
-Laffond and Laslier (1991) showed that Banks, Slater, and Copeland can be pairwise disjoint (recently reduced to 18 vertices in `0xAttrition/triple-disjoint-tournament`). Brandt and Grundbacher (2025) resolved a 30-year open problem by constructing a 36-vertex tournament separating Banks and Bipartisan, where Copeland equals Bipartisan.
+Laffond and Laslier (1991) showed that Banks, Slater, and Copeland can be pairwise disjoint (recently reduced to 18 vertices in `0xAttrition/triple-disjoint-tournament`). Brandt and Grundbacher (2026) resolved a 30-year open problem by constructing a 36-vertex tournament separating Banks and Bipartisan, where Copeland equals Bipartisan.
 
-This repository gives an explicit 177-vertex tournament where all four sets (Banks, Slater, Copeland, and Bipartisan) are nonempty and mutually pairwise disjoint, and proves it in Lean 4.
+This repository gives, to our knowledge, the first explicit tournament where all four sets (Banks, Slater, Copeland, and Bipartisan) are nonempty and mutually pairwise disjoint, proving an upper bound of order at most 177 in Lean 4.
 
 ## Construction
 
@@ -54,9 +54,9 @@ The proof uses only Lean's three standard axioms (`propext`, `Classical.choice`,
 
 ## References
 
-- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare (2025), arXiv:2308.01881v3.
+- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare 66(2) (2026), 349-355, arXiv:2308.01881v3.
 - G. Laffond, J.-F. Laslier, M. Le Breton. The bipartisan set of a tournament game. Games and Economic Behavior 5 (1993), 182-201.
-- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8 (1991), 365-369.
+- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8(4) (1991), 355-363.
 - H. Moulin. Choosing from a tournament. Social Choice and Welfare 3 (1986), 271-291.
 - O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137-143.
 - P. Ostergard, V. Vaskelainen. A tournament of order 14 with disjoint Banks and Slater sets. Discrete Applied Mathematics 158 (2010), 588-591.

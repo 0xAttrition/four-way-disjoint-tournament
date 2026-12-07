@@ -4,12 +4,13 @@ version: "v0.4"
 project:
   name: "Order-177 Tournament with Mutually Disjoint Banks, Slater, Copeland, and Bipartisan Sets"
   description: >-
-    A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a
-    strict tournament of order 177 whose Banks set, Slater set, Copeland set, and
-    Bipartisan set are all nonempty and mutually pairwise disjoint (CO = {1},
+    A self-contained, zero-Mathlib Lean 4 formalization proving, to our knowledge
+    for the first time explicitly, the existence of a strict tournament of order
+    at most 177 (specifically order 177) whose Banks set, Slater set, Copeland set,
+    and Bipartisan set are all nonempty and mutually pairwise disjoint (CO = {1},
     SL = {0}, BP = 27 vertices in three 36-vertex blocks with exact integer Nash
     equilibrium support, and BA nonempty and disjoint from CO, SL, and BP).
-    Combining the Brandt-Grundbacher (2025) 36-vertex tournament separating Banks
+    Combining the Brandt-Grundbacher (2026) 36-vertex tournament separating Banks
     and Bipartisan with an 11-vertex weighted quotient construction separates all
     four classic tournament solutions simultaneously.
   authors:
@@ -35,7 +36,7 @@ sources:
       - "Florian Grundbacher"
     id: "arXiv:2308.01881v3"
     type: "article"
-    location: "Social Choice and Welfare (May 2025)"
+    location: "Social Choice and Welfare, 66(2):349-355 (2026)"
     relationship: "background"
     note: "Constructs a 36-vertex tournament with disjoint Banks and Bipartisan sets (where Copeland equals Bipartisan); three copies of this 36-vertex block form the Bipartisan support of our order-177 tournament."
   - title: "The Bipartisan Set of a Tournament Game"
@@ -54,7 +55,7 @@ sources:
       - "Jean-Francois Laslier"
     id: "doi:10.1007/BF00183047"
     type: "article"
-    location: "Social Choice and Welfare, 8(4):365-369 (1991)"
+    location: "Social Choice and Welfare, 8(4):355-363 (1991)"
     relationship: "background"
     note: "Original construction showing the Banks, Slater, and Copeland sets can be mutually pairwise disjoint."
   - title: "Choosing from a tournament"
