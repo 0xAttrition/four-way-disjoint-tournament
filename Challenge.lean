@@ -8,7 +8,7 @@ module
 Self-contained trusted surface (Lean core only, no custom imports).
 All definitions follow the standard Social Choice formulations (Moulin 1986; Banks 1985;
 Laffond & Laslier 1991; Fisher & Ryan 1992; Laffond, Laslier & Le Breton 1993;
-Laslier 1997; Brandt, Brill & Harrenstein 2016; Brandt & Grundbacher 2025).
+Laslier 1997; Brandt, Brill & Harrenstein 2016; Brandt & Grundbacher 2026).
 -/
 
 namespace FourWayDisjoint

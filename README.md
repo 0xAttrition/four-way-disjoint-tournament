@@ -19,6 +19,8 @@ A tournament is a round robin with no draws. There are several standard ways to 
 
 Laffond and Laslier (1991) showed that the first three can be pairwise disjoint, and [18 vertices](https://github.com/0xAttrition/triple-disjoint-tournament) are enough. Brandt and Grundbacher (2026) settled an open problem with a 36-vertex tournament whose Banks and bipartisan sets are disjoint. Its Copeland set equals its bipartisan set. This repository gives, to our knowledge, the first explicit tournament where all four sets are pairwise disjoint, and proves it in Lean 4.
 
+Any such tournament also has disjoint Banks and bipartisan sets, and whether that was possible was open until Brandt and Grundbacher's preprint (arXiv 2308.01881, 2023). An earlier four-way example would have to be newer than that. A web search and the titles OpenAlex lists as citing their paper or Laffond and Laslier (1991) turned up none (December 2026).
+
 Plugging the known examples into each other does not give this directly. Banks and bipartisan winners carry over from the blocks, but Copeland and Slater winners depend on the block sizes, so the base tournament and the sizes had to be found together.
 
 We don't know whether 177 is minimal. Banks and Copeland alone need 13 vertices (Hudry 1999), so the minimum is between 13 and 177.

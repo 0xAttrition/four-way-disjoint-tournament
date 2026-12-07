@@ -6,7 +6,10 @@ project:
   description: >-
     A self-contained Lean 4 proof, without Mathlib, that there is a tournament of
     order 177 whose Banks, Slater, Copeland, and bipartisan sets are nonempty and
-    pairwise disjoint. To our knowledge this is the first explicit example. Three
+    pairwise disjoint. To our knowledge this is the first explicit example: any such tournament also
+    separates Banks from bipartisan, which was open until Brandt and Grundbacher's
+    2023 preprint, and a web search and the titles citing their paper turned up
+    no four-way example. Three
     blocks are copies of the 36-vertex Brandt-Grundbacher (2026) tournament, which
     separates Banks from bipartisan. Substituting known examples does not give the
     result directly: the Banks and bipartisan sets are composition-consistent, but
@@ -39,7 +42,7 @@ sources:
     type: "article"
     location: "Social Choice and Welfare, 66(2):349-355 (2026)"
     relationship: "background"
-    note: "Constructs a 36-vertex tournament with disjoint Banks and Bipartisan sets (where Copeland equals Bipartisan); three copies of this 36-vertex block form the Bipartisan support of our order-177 tournament."
+    note: "Constructs a 36-vertex tournament with disjoint Banks and Bipartisan sets (where Copeland equals Bipartisan); our order-177 tournament contains three copies of it, and its bipartisan set consists of 27 vertices, nine from each copy."
   - title: "The Bipartisan Set of a Tournament Game"
     authors:
       - "Gilbert Laffond"
@@ -58,7 +61,7 @@ sources:
     type: "article"
     location: "Social Choice and Welfare, 8(4):355-363 (1991)"
     relationship: "background"
-    note: "Original construction showing the Banks, Slater, and Copeland sets can be mutually pairwise disjoint."
+    note: "Original construction showing the Banks, Slater, and Copeland sets can be mutually pairwise disjoint. The authors are Laffond and Laslier only (checked on Crossref)."
   - title: "Composition-consistent tournament solutions and social choice functions"
     authors:
       - "Gilbert Laffond"
