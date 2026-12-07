@@ -27,6 +27,7 @@ sources:
   - title: "A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets"
     authors:
       - "0xAttrition"
+    id: "doi:10.5281/zenodo.24912573"
     type: "original-proof"
     relationship: "other"
     note: "Original modular construction (11-vertex quotient with weights [1, 1, 36, 36, 36, 23, 21, 1, 3, 18, 1] embedding three copies of the Brandt-Grundbacher 36-vertex tournament) and complete Lean 4 proof first presented in this repository."

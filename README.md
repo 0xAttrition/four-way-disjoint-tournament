@@ -1,5 +1,7 @@
 # The 177-vertex four-way tournament
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24912573.svg)](https://doi.org/10.5281/zenodo.24912573)
+
 0xAttrition, 2026
 
 A 177-vertex tournament with disjoint Banks, Slater, Copeland and bipartisan sets.
@@ -83,10 +85,13 @@ The search and the Lean proof were done with AI (Gemini 4 Neon), and audited wit
 
 ```bibtex
 @misc{0xAttrition2026fourway,
-  author = {0xAttrition},
-  title  = {A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets},
-  month  = dec,
-  year   = 2026,
-  url    = {https://github.com/0xAttrition/four-way-disjoint-tournament}
+  author    = {0xAttrition},
+  title     = {A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.24912573},
+  url       = {https://doi.org/10.5281/zenodo.24912573}
 }
 ```
