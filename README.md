@@ -4,9 +4,9 @@
 
 A 177-vertex tournament with disjoint Banks, Slater, Copeland and bipartisan sets.
 
-![The 177-vertex tournament](t177.png)
+![The 177-vertex tournament](tournament.png)
 
-Each box is a block of vertices, with its size. Arcs not drawn go from left to right. Black blocks are in the Banks set. Each gray block has 9 vertices in the bipartisan set and its other 27 in the Banks set.
+All 177 vertices and 15,576 arcs. Each arc has its winner's color and fades toward the loser. Gray vertices are in none of the four sets.
 
 A tournament is a round robin with no draws. There are several standard ways to pick its winners:
 
@@ -41,6 +41,10 @@ An 11-vertex tournament with each vertex replaced by a block. Row i, column j is
 ```
 
 Blocks 2, 3 and 4 are copies of the Brandt-Grundbacher tournament. The other blocks are regular, or nearly regular for size 18. `t177_data.json` has the full 177 by 177 matrix.
+
+![The blocks](t177.png)
+
+Each box is a block of vertices, with its size. Arcs not drawn go from left to right. Black blocks are in the Banks set. Each gray block has 9 vertices in the bipartisan set and its other 27 in the Banks set.
 
 - Copeland set: {1}, with 102 wins. Nobody else has more than 101.
 - Slater set: {0}. The best ranking contradicts 3416 results between blocks, and any ranking with another block on top contradicts at least 3419.
